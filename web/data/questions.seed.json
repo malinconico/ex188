@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "seed-001",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "projects-and-access",
+    "prompt": "Which command creates a new project named 'myapp' in OpenShift?",
+    "choices": [
+      "oc create project myapp",
+      "oc new-project myapp",
+      "oc project create myapp",
+      "oc add project myapp"
+    ],
+    "answer": "oc new-project myapp",
+    "tags": ["basics", "project-creation"]
+  },
+  {
+    "id": "seed-002",
+    "mode": "command",
+    "type": "command",
+    "domain": "projects-and-access",
+    "prompt": "Create a new project named 'dev-environment' with display name 'Development Environment' and description 'Dev team workspace'",
+    "idealAnswer": "oc new-project dev-environment --display-name='Development Environment' --description='Dev team workspace'",
+    "acceptedVariants": [
+      "oc new-project dev-environment --display-name=\"Development Environment\" --description=\"Dev team workspace\"",
+      "oc new-project dev-environment --description='Dev team workspace' --display-name='Development Environment'"
+    ],
+    "tags": ["project-creation", "metadata"]
+  },
+  {
+    "id": "seed-003",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "projects-and-access",
+    "prompt": "What is the default CPU request for a container if no ResourceQuota is defined?",
+    "choices": [
+      "100m (0.1 CPU cores)",
+      "No default, must be explicitly set",
+      "500m (0.5 CPU cores)",
+      "1 CPU core"
+    ],
+    "answer": "No default, must be explicitly set",
+    "tags": ["resources", "quotas"]
+  },
+  {
+    "id": "seed-004",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "projects-and-access",
+    "prompt": "Which resources can be limited by a ResourceQuota? (Select all that apply)",
+    "choices": [
+      "CPU requests and limits",
+      "Memory requests and limits",
+      "Number of pods",
+      "Number of services",
+      "Persistent volume claims"
+    ],
+    "answer": [
+      "CPU requests and limits",
+      "Memory requests and limits",
+      "Number of pods",
+      "Number of services",
+      "Persistent volume claims"
+    ],
+    "tags": ["quotas", "resource-management"]
+  },
+  {
+    "id": "seed-005",
+    "mode": "command",
+    "type": "command",
+    "domain": "projects-and-access",
+    "prompt": "Set a ResourceQuota in the current project that limits pods to 10, CPU requests to 4 cores, and memory requests to 8Gi",
+    "idealAnswer": "oc create quota dev-quota --hard=pods=10,requests.cpu=4,requests.memory=8Gi",
+    "acceptedVariants": [
+      "oc create quota dev-quota --hard=pods=10,requests.memory=8Gi,requests.cpu=4",
+      "oc create resourcequota dev-quota --hard=pods=10,requests.cpu=4,requests.memory=8Gi"
+    ],
+    "tags": ["quotas", "resource-limits"]
+  },
+  {
+    "id": "seed-006",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "projects-and-access",
+    "prompt": "A LimitRange can set default CPU and memory requests for containers that don't specify them.",
+    "answer": true,
+    "tags": ["limitrange", "defaults"]
+  },
+  {
+    "id": "seed-007",
+    "mode": "command",
+    "type": "command",
+    "domain": "projects-and-access",
+    "prompt": "Create a LimitRange that sets default memory request to 256Mi and default memory limit to 512Mi",
+    "idealAnswer": "oc create limitrange mem-limit --default-request=memory=256Mi --default=memory=512Mi",
+    "acceptedVariants": [
+      "oc create limitrange mem-limit --default=memory=512Mi --default-request=memory=256Mi"
+    ],
+    "tags": ["limitrange", "memory"]
+  },
+  {
+    "id": "seed-008",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "projects-and-access",
+    "prompt": "Which command switches to a different project named 'production'?",
+    "choices": [
+      "oc use-project production",
+      "oc switch production",
+      "oc project production",
+      "oc change-project production"
+    ],
+    "answer": "oc project production",
+    "tags": ["basics", "project-switching"]
+  },
+  {
+    "id": "seed-009",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "projects-and-access",
+    "prompt": "What happens to all resources when you delete a project?",
+    "choices": [
+      "Only pods are deleted, other resources remain",
+      "All resources in the project namespace are deleted",
+      "Resources are moved to the default project",
+      "Nothing, the project is just marked inactive"
+    ],
+    "answer": "All resources in the project namespace are deleted",
+    "tags": ["project-deletion", "resource-management"]
+  },
+  {
+    "id": "seed-010",
+    "mode": "command",
+    "type": "command",
+    "domain": "projects-and-access",
+    "prompt": "Delete the project named 'old-dev' without confirmation prompt",
+    "idealAnswer": "oc delete project old-dev",
+    "acceptedVariants": [
+      "oc delete project old-dev --force",
+      "oc delete project old-dev --grace-period=0"
+    ],
+    "tags": ["project-deletion"]
+  },
+  {
+    "id": "seed-011",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "rbac-and-security",
+    "prompt": "Which role allows a user to view resources in a project but not modify them?",
+    "choices": [
+      "admin",
+      "edit",
+      "view",
+      "basic-user"
+    ],
+    "answer": "view",
+    "tags": ["roles", "permissions"]
+  },
+  {
+    "id": "seed-012",
+    "mode": "command",
+    "type": "command",
+    "domain": "rbac-and-security",
+    "prompt": "Grant the 'edit' role to user 'developer1' in the current project",
+    "idealAnswer": "oc adm policy add-role-to-user edit developer1",
+    "acceptedVariants": [
+      "oc policy add-role-to-user edit developer1",
+      "oc adm policy add-role-to-user edit developer1 -n $(oc project -q)"
+    ],
+    "tags": ["rbac", "role-binding"]
+  },
+  {
+    "id": "seed-013",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "rbac-and-security",
+    "prompt": "What permissions does the 'admin' role provide in a project? (Select all that apply)",
+    "choices": [
+      "View all resources",
+      "Create and delete resources",
+      "Manage role bindings",
+      "Delete the project itself",
+      "View and modify quotas"
+    ],
+    "answer": [
+      "View all resources",
+      "Create and delete resources",
+      "Manage role bindings",
+      "View and modify quotas"
+    ],
+    "tags": ["roles", "admin"]
+  },
+  {
+    "id": "seed-014",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "rbac-and-security",
+    "prompt": "A ClusterRole can be bound to users at the project level using a RoleBinding.",
+    "answer": true,
+    "tags": ["clusterrole", "rolebinding"]
+  },
+  {
+    "id": "seed-015",
+    "mode": "command",
+    "type": "command",
+    "domain": "rbac-and-security",
+    "prompt": "Create a service account named 'pipeline-sa' in the current project",
+    "idealAnswer": "oc create serviceaccount pipeline-sa",
+    "acceptedVariants": [
+      "oc create sa pipeline-sa"
+    ],
+    "tags": ["service-account", "creation"]
+  },
+  {
+    "id": "seed-016",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "rbac-and-security",
+    "prompt": "What is an SCC (Security Context Constraint) used for?",
+    "choices": [
+      "To encrypt network traffic between pods",
+      "To control what actions a pod can perform and what resources it can access",
+      "To manage SSL certificates for routes",
+      "To authenticate users logging into OpenShift"
+    ],
+    "answer": "To control what actions a pod can perform and what resources it can access",
+    "tags": ["scc", "security"]
+  },
+  {
+    "id": "seed-017",
+    "mode": "command",
+    "type": "command",
+    "domain": "rbac-and-security",
+    "prompt": "Grant the 'anyuid' SCC to the service account 'myapp-sa' in the current project",
+    "idealAnswer": "oc adm policy add-scc-to-user anyuid -z myapp-sa",
+    "acceptedVariants": [
+      "oc adm policy add-scc-to-user anyuid system:serviceaccount:$(oc project -q):myapp-sa",
+      "oc adm policy add-scc-to-user anyuid -z myapp-sa -n $(oc project -q)"
+    ],
+    "tags": ["scc", "service-account"]
+  },
+  {
+    "id": "seed-018",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "rbac-and-security",
+    "prompt": "Which SCC is the most restrictive and used by default for most pods?",
+    "choices": [
+      "privileged",
+      "anyuid",
+      "restricted",
+      "hostnetwork"
+    ],
+    "answer": "restricted",
+    "tags": ["scc", "defaults"]
+  },
+  {
+    "id": "seed-019",
+    "mode": "command",
+    "type": "command",
+    "domain": "rbac-and-security",
+    "prompt": "List all RoleBindings in the current project",
+    "idealAnswer": "oc get rolebindings",
+    "acceptedVariants": [
+      "oc get rolebinding",
+      "oc get rb"
+    ],
+    "tags": ["rbac", "listing"]
+  },
+  {
+    "id": "seed-020",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "rbac-and-security",
+    "prompt": "The 'cluster-admin' ClusterRole provides full administrative access to the entire OpenShift cluster.",
+    "answer": true,
+    "tags": ["clusterrole", "permissions"]
+  },
+  {
+    "id": "seed-021",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "workloads-and-deployments",
+    "prompt": "What is the primary purpose of a Deployment in OpenShift?",
+    "choices": [
+      "To expose pods to external traffic",
+      "To manage stateful applications",
+      "To declaratively manage ReplicaSets and pod replicas",
+      "To build container images from source code"
+    ],
+    "answer": "To declaratively manage ReplicaSets and pod replicas",
+    "tags": ["deployments", "basics"]
+  },
+  {
+    "id": "seed-022",
+    "mode": "command",
+    "type": "command",
+    "domain": "workloads-and-deployments",
+    "prompt": "Scale the deployment named 'web-app' to 5 replicas",
+    "idealAnswer": "oc scale deployment web-app --replicas=5",
+    "acceptedVariants": [
+      "oc scale deploy web-app --replicas=5",
+      "oc scale deployment/web-app --replicas=5"
+    ],
+    "tags": ["scaling", "deployments"]
+  },
+  {
+    "id": "seed-023",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "workloads-and-deployments",
+    "prompt": "Which probe types can be configured for a container? (Select all that apply)",
+    "choices": [
+      "Liveness probe",
+      "Readiness probe",
+      "Startup probe",
+      "Health probe",
+      "Status probe"
+    ],
+    "answer": [
+      "Liveness probe",
+      "Readiness probe",
+      "Startup probe"
+    ],
+    "tags": ["probes", "health-checks"]
+  },
+  {
+    "id": "seed-024",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "workloads-and-deployments",
+    "prompt": "A liveness probe failure causes the container to be restarted.",
+    "answer": true,
+    "tags": ["probes", "liveness"]
+  },
+  {
+    "id": "seed-025",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "workloads-and-deployments",
+    "prompt": "What happens when a readiness probe fails?",
+    "choices": [
+      "The container is restarted immediately",
+      "The pod is deleted and recreated",
+      "The pod is removed from service endpoints",
+      "Nothing, readiness probes are informational only"
+    ],
+    "answer": "The pod is removed from service endpoints",
+    "tags": ["probes", "readiness"]
+  },
+  {
+    "id": "seed-026",
+    "mode": "command",
+    "type": "command",
+    "domain": "workloads-and-deployments",
+    "prompt": "Set the CPU request to 200m and memory limit to 512Mi for the container in deployment 'api-service'",
+    "idealAnswer": "oc set resources deployment api-service --requests=cpu=200m --limits=memory=512Mi",
+    "acceptedVariants": [
+      "oc set resources deploy api-service --requests=cpu=200m --limits=memory=512Mi",
+      "oc set resources deployment/api-service --requests=cpu=200m --limits=memory=512Mi"
+    ],
+    "tags": ["resources", "limits"]
+  },
+  {
+    "id": "seed-027",
+    "mode": "command",
+    "type": "command",
+    "domain": "workloads-and-deployments",
+    "prompt": "Rollback the deployment 'frontend' to the previous revision",
+    "idealAnswer": "oc rollout undo deployment frontend",
+    "acceptedVariants": [
+      "oc rollout undo deploy frontend",
+      "oc rollout undo deployment/frontend"
+    ],
+    "tags": ["rollout", "rollback"]
+  },
+  {
+    "id": "seed-028",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "workloads-and-deployments",
+    "prompt": "Which rollout strategy updates pods one at a time, ensuring zero downtime?",
+    "choices": [
+      "Recreate",
+      "Rolling",
+      "Blue-Green",
+      "Canary"
+    ],
+    "answer": "Rolling",
+    "tags": ["rollout", "strategies"]
+  },
+  {
+    "id": "seed-029",
+    "mode": "command",
+    "type": "command",
+    "domain": "workloads-and-deployments",
+    "prompt": "View the rollout history of the deployment 'backend-api'",
+    "idealAnswer": "oc rollout history deployment backend-api",
+    "acceptedVariants": [
+      "oc rollout history deploy backend-api",
+      "oc rollout history deployment/backend-api"
+    ],
+    "tags": ["rollout", "history"]
+  },
+  {
+    "id": "seed-030",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "workloads-and-deployments",
+    "prompt": "The 'Recreate' deployment strategy terminates all old pods before creating new ones.",
+    "answer": true,
+    "tags": ["deployment-strategy", "recreate"]
+  },
+  {
+    "id": "seed-031",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "builds-and-images",
+    "prompt": "What does S2I stand for in OpenShift?",
+    "choices": [
+      "Source to Infrastructure",
+      "Source to Image",
+      "Service to Image",
+      "Security to Integration"
+    ],
+    "answer": "Source to Image",
+    "tags": ["s2i", "basics"]
+  },
+  {
+    "id": "seed-032",
+    "mode": "command",
+    "type": "command",
+    "domain": "builds-and-images",
+    "prompt": "Create a new application from Git repository 'https://github.com/example/nodejs-app' using the nodejs:14 image stream",
+    "idealAnswer": "oc new-app nodejs:14~https://github.com/example/nodejs-app",
+    "acceptedVariants": [
+      "oc new-app nodejs:14~https://github.com/example/nodejs-app.git",
+      "oc new-app https://github.com/example/nodejs-app --image-stream=nodejs:14"
+    ],
+    "tags": ["s2i", "new-app"]
+  },
+  {
+    "id": "seed-033",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "builds-and-images",
+    "prompt": "Which build strategies are available in OpenShift? (Select all that apply)",
+    "choices": [
+      "Source-to-Image (S2I)",
+      "Docker",
+      "Custom",
+      "Pipeline",
+      "Binary"
+    ],
+    "answer": [
+      "Source-to-Image (S2I)",
+      "Docker",
+      "Custom",
+      "Pipeline"
+    ],
+    "tags": ["builds", "strategies"]
+  },
+  {
+    "id": "seed-034",
+    "mode": "command",
+    "type": "command",
+    "domain": "builds-and-images",
+    "prompt": "Start a new build for the BuildConfig named 'myapp'",
+    "idealAnswer": "oc start-build myapp",
+    "acceptedVariants": [
+      "oc start-build bc/myapp",
+      "oc start-build buildconfig/myapp"
+    ],
+    "tags": ["builds", "triggering"]
+  },
+  {
+    "id": "seed-035",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "builds-and-images",
+    "prompt": "An ImageStream is a virtual view of related images and can track images from external registries.",
+    "answer": true,
+    "tags": ["imagestream", "registry"]
+  },
+  {
+    "id": "seed-036",
+    "mode": "command",
+    "type": "command",
+    "domain": "builds-and-images",
+    "prompt": "View the logs of the latest build for BuildConfig 'backend'",
+    "idealAnswer": "oc logs -f bc/backend",
+    "acceptedVariants": [
+      "oc logs -f buildconfig/backend",
+      "oc logs --follow bc/backend"
+    ],
+    "tags": ["builds", "logs"]
+  },
+  {
+    "id": "seed-037",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "builds-and-images",
+    "prompt": "What triggers an automatic rebuild when using S2I?",
+    "choices": [
+      "Only manual 'oc start-build' commands",
+      "ImageStream tag changes or webhook events",
+      "Pod restarts",
+      "Route configuration changes"
+    ],
+    "answer": "ImageStream tag changes or webhook events",
+    "tags": ["builds", "triggers"]
+  },
+  {
+    "id": "seed-038",
+    "mode": "command",
+    "type": "command",
+    "domain": "builds-and-images",
+    "prompt": "Import an external Docker image 'quay.io/example/myapp:latest' as an ImageStream named 'myapp'",
+    "idealAnswer": "oc import-image myapp --from=quay.io/example/myapp:latest --confirm",
+    "acceptedVariants": [
+      "oc import-image myapp --from=quay.io/example/myapp:latest --confirm=true"
+    ],
+    "tags": ["imagestream", "import"]
+  },
+  {
+    "id": "seed-039",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "builds-and-images",
+    "prompt": "Where are BuildConfig webhooks typically used?",
+    "choices": [
+      "To trigger builds from external CI/CD systems",
+      "To trigger builds from Git repository events (push, merge)",
+      "To scale pods based on traffic",
+      "To rotate SSL certificates"
+    ],
+    "answer": "To trigger builds from Git repository events (push, merge)",
+    "tags": ["builds", "webhooks"]
+  },
+  {
+    "id": "seed-040",
+    "mode": "command",
+    "type": "command",
+    "domain": "builds-and-images",
+    "prompt": "Cancel the currently running build named 'myapp-2'",
+    "idealAnswer": "oc cancel-build myapp-2",
+    "acceptedVariants": [
+      "oc cancel-build build/myapp-2"
+    ],
+    "tags": ["builds", "management"]
+  },
+  {
+    "id": "seed-041",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "networking-and-routes",
+    "prompt": "What is the primary purpose of a Service in OpenShift?",
+    "choices": [
+      "To provide external access to pods",
+      "To provide stable internal networking to a set of pods",
+      "To encrypt traffic between pods",
+      "To load balance external traffic"
+    ],
+    "answer": "To provide stable internal networking to a set of pods",
+    "tags": ["service", "networking"]
+  },
+  {
+    "id": "seed-042",
+    "mode": "command",
+    "type": "command",
+    "domain": "networking-and-routes",
+    "prompt": "Expose the deployment 'webapp' as a service on port 8080",
+    "idealAnswer": "oc expose deployment webapp --port=8080",
+    "acceptedVariants": [
+      "oc expose deploy webapp --port=8080",
+      "oc expose deployment/webapp --port=8080"
+    ],
+    "tags": ["service", "expose"]
+  },
+  {
+    "id": "seed-043",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "networking-and-routes",
+    "prompt": "What does a Route provide in OpenShift?",
+    "choices": [
+      "Internal DNS resolution",
+      "External HTTP/HTTPS access to services",
+      "Pod-to-pod communication",
+      "Network isolation between projects"
+    ],
+    "answer": "External HTTP/HTTPS access to services",
+    "tags": ["routes", "ingress"]
+  },
+  {
+    "id": "seed-044",
+    "mode": "command",
+    "type": "command",
+    "domain": "networking-and-routes",
+    "prompt": "Create a route to expose the service 'frontend' with hostname 'app.example.com'",
+    "idealAnswer": "oc expose service frontend --hostname=app.example.com",
+    "acceptedVariants": [
+      "oc expose svc frontend --hostname=app.example.com",
+      "oc create route edge --service=frontend --hostname=app.example.com"
+    ],
+    "tags": ["routes", "creation"]
+  },
+  {
+    "id": "seed-045",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "networking-and-routes",
+    "prompt": "Which TLS termination types are available for Routes? (Select all that apply)",
+    "choices": [
+      "Edge",
+      "Passthrough",
+      "Re-encrypt",
+      "Direct",
+      "None (insecure)"
+    ],
+    "answer": [
+      "Edge",
+      "Passthrough",
+      "Re-encrypt"
+    ],
+    "tags": ["routes", "tls"]
+  },
+  {
+    "id": "seed-046",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "networking-and-routes",
+    "prompt": "With edge TLS termination, the route terminates TLS and forwards unencrypted traffic to the backend pods.",
+    "answer": true,
+    "tags": ["routes", "tls", "edge"]
+  },
+  {
+    "id": "seed-047",
+    "mode": "command",
+    "type": "command",
+    "domain": "networking-and-routes",
+    "prompt": "Create a secure edge route named 'secure-app' for service 'myapp' with automatic TLS certificate generation",
+    "idealAnswer": "oc create route edge secure-app --service=myapp",
+    "acceptedVariants": [
+      "oc create route edge --service=myapp secure-app",
+      "oc create route edge secure-app --service=myapp --insecure-policy=Redirect"
+    ],
+    "tags": ["routes", "tls", "edge"]
+  },
+  {
+    "id": "seed-048",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "networking-and-routes",
+    "prompt": "What is a NetworkPolicy used for in OpenShift?",
+    "choices": [
+      "To configure external load balancers",
+      "To control traffic between pods using rules",
+      "To set bandwidth limits on pods",
+      "To configure DNS resolution"
+    ],
+    "answer": "To control traffic between pods using rules",
+    "tags": ["networkpolicy", "security"]
+  },
+  {
+    "id": "seed-049",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "networking-and-routes",
+    "prompt": "Which service type exposes the service on each node's IP at a static port?",
+    "choices": [
+      "ClusterIP",
+      "NodePort",
+      "LoadBalancer",
+      "ExternalName"
+    ],
+    "answer": "NodePort",
+    "tags": ["service", "types"]
+  },
+  {
+    "id": "seed-050",
+    "mode": "command",
+    "type": "command",
+    "domain": "networking-and-routes",
+    "prompt": "Get the URL of the route named 'webapp'",
+    "idealAnswer": "oc get route webapp -o jsonpath='{.spec.host}'",
+    "acceptedVariants": [
+      "oc get route webapp --template='{{.spec.host}}'",
+      "oc get route webapp -o template --template='{{.spec.host}}'"
+    ],
+    "tags": ["routes", "inspection"]
+  },
+  {
+    "id": "seed-051",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "storage",
+    "prompt": "What is a PersistentVolume (PV) in OpenShift?",
+    "choices": [
+      "A storage request made by a pod",
+      "A piece of storage provisioned by an administrator or dynamically",
+      "A type of ConfigMap for storing data",
+      "A volume mounted directly to a container"
+    ],
+    "answer": "A piece of storage provisioned by an administrator or dynamically",
+    "tags": ["storage", "pv"]
+  },
+  {
+    "id": "seed-052",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "storage",
+    "prompt": "What is a PersistentVolumeClaim (PVC)?",
+    "choices": [
+      "A physical storage device",
+      "A request for storage by a user or pod",
+      "A storage class configuration",
+      "A backup of persistent data"
+    ],
+    "answer": "A request for storage by a user or pod",
+    "tags": ["storage", "pvc"]
+  },
+  {
+    "id": "seed-053",
+    "mode": "command",
+    "type": "command",
+    "domain": "storage",
+    "prompt": "Create a PVC named 'data-pvc' requesting 5Gi of storage using the 'standard' storage class",
+    "idealAnswer": "oc create -f - <<EOF\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: data-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  resources:\n    requests:\n      storage: 5Gi\n  storageClassName: standard\nEOF",
+    "acceptedVariants": [
+      "oc set volume deployment/myapp --add --name=data --type=persistentVolumeClaim --claim-size=5Gi --claim-class=standard --claim-name=data-pvc --mount-path=/data"
+    ],
+    "tags": ["storage", "pvc", "creation"]
+  },
+  {
+    "id": "seed-054",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "storage",
+    "prompt": "Which access modes are available for PersistentVolumes? (Select all that apply)",
+    "choices": [
+      "ReadWriteOnce (RWO)",
+      "ReadOnlyMany (ROX)",
+      "ReadWriteMany (RWX)",
+      "WriteOnlyOnce (WOO)",
+      "ReadWriteOncePod (RWOP)"
+    ],
+    "answer": [
+      "ReadWriteOnce (RWO)",
+      "ReadOnlyMany (ROX)",
+      "ReadWriteMany (RWX)",
+      "ReadWriteOncePod (RWOP)"
+    ],
+    "tags": ["storage", "access-modes"]
+  },
+  {
+    "id": "seed-055",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "storage",
+    "prompt": "A StorageClass enables dynamic provisioning of PersistentVolumes.",
+    "answer": true,
+    "tags": ["storage", "storageclass"]
+  },
+  {
+    "id": "seed-056",
+    "mode": "command",
+    "type": "command",
+    "domain": "storage",
+    "prompt": "Add a PVC named 'db-storage' to deployment 'mysql' mounting at '/var/lib/mysql'",
+    "idealAnswer": "oc set volume deployment/mysql --add --name=db-storage --type=persistentVolumeClaim --claim-name=db-storage --mount-path=/var/lib/mysql",
+    "acceptedVariants": [
+      "oc set volume deploy/mysql --add --name=db-storage --type=pvc --claim-name=db-storage --mount-path=/var/lib/mysql"
+    ],
+    "tags": ["storage", "volumes", "deployment"]
+  },
+  {
+    "id": "seed-057",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "storage",
+    "prompt": "What happens to data in a PersistentVolume when its PVC is deleted if the reclaim policy is 'Retain'?",
+    "choices": [
+      "The data is immediately deleted",
+      "The PV is released but data remains until manually deleted",
+      "The data is backed up automatically",
+      "The PV is automatically rebound to a new PVC"
+    ],
+    "answer": "The PV is released but data remains until manually deleted",
+    "tags": ["storage", "reclaim-policy"]
+  },
+  {
+    "id": "seed-058",
+    "mode": "command",
+    "type": "command",
+    "domain": "storage",
+    "prompt": "List all PersistentVolumeClaims in the current project",
+    "idealAnswer": "oc get pvc",
+    "acceptedVariants": [
+      "oc get persistentvolumeclaims",
+      "oc get pvc -n $(oc project -q)"
+    ],
+    "tags": ["storage", "listing"]
+  },
+  {
+    "id": "seed-059",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "storage",
+    "prompt": "Which reclaim policy automatically deletes the PV and its data when the PVC is deleted?",
+    "choices": [
+      "Retain",
+      "Recycle",
+      "Delete",
+      "Archive"
+    ],
+    "answer": "Delete",
+    "tags": ["storage", "reclaim-policy"]
+  },
+  {
+    "id": "seed-060",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "storage",
+    "prompt": "A PVC can be bound to multiple PVs simultaneously.",
+    "answer": false,
+    "tags": ["storage", "binding"]
+  },
+  {
+    "id": "seed-061",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "operators",
+    "prompt": "What is the Operator Lifecycle Manager (OLM) responsible for?",
+    "choices": [
+      "Managing pod lifecycles",
+      "Installing, updating, and managing Operators",
+      "Monitoring cluster health",
+      "Managing user authentication"
+    ],
+    "answer": "Installing, updating, and managing Operators",
+    "tags": ["operators", "olm"]
+  },
+  {
+    "id": "seed-062",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "operators",
+    "prompt": "OperatorHub is the web console interface for discovering and installing Operators.",
+    "answer": true,
+    "tags": ["operators", "operatorhub"]
+  },
+  {
+    "id": "seed-063",
+    "mode": "command",
+    "type": "command",
+    "domain": "operators",
+    "prompt": "List all installed Operators in the 'openshift-operators' namespace",
+    "idealAnswer": "oc get csv -n openshift-operators",
+    "acceptedVariants": [
+      "oc get clusterserviceversion -n openshift-operators",
+      "oc get csv --all-namespaces"
+    ],
+    "tags": ["operators", "listing"]
+  },
+  {
+    "id": "seed-064",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "operators",
+    "prompt": "What does CSV stand for in the context of Operators?",
+    "choices": [
+      "Comma-Separated Values",
+      "ClusterServiceVersion",
+      "ContainerServiceVersion",
+      "CatalogSourceVersion"
+    ],
+    "answer": "ClusterServiceVersion",
+    "tags": ["operators", "csv"]
+  },
+  {
+    "id": "seed-065",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "operators",
+    "prompt": "Which components are part of the Operator Framework? (Select all that apply)",
+    "choices": [
+      "Operator SDK",
+      "Operator Lifecycle Manager (OLM)",
+      "Operator Hub",
+      "Operator Registry",
+      "Operator Monitor"
+    ],
+    "answer": [
+      "Operator SDK",
+      "Operator Lifecycle Manager (OLM)",
+      "Operator Hub"
+    ],
+    "tags": ["operators", "framework"]
+  },
+  {
+    "id": "seed-066",
+    "mode": "command",
+    "type": "command",
+    "domain": "operators",
+    "prompt": "Get the status of a subscription named 'my-operator' in the current namespace",
+    "idealAnswer": "oc get subscription my-operator -o yaml",
+    "acceptedVariants": [
+      "oc describe subscription my-operator",
+      "oc get sub my-operator -o yaml"
+    ],
+    "tags": ["operators", "subscription"]
+  },
+  {
+    "id": "seed-067",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "operators",
+    "prompt": "A Subscription keeps an Operator updated by tracking a channel in a CatalogSource.",
+    "answer": true,
+    "tags": ["operators", "subscription"]
+  },
+  {
+    "id": "seed-068",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "operators",
+    "prompt": "What is a CatalogSource in OpenShift?",
+    "choices": [
+      "A repository of Operator metadata and bundles",
+      "A log aggregation service",
+      "A container image registry",
+      "A backup storage location"
+    ],
+    "answer": "A repository of Operator metadata and bundles",
+    "tags": ["operators", "catalogsource"]
+  },
+  {
+    "id": "seed-069",
+    "mode": "command",
+    "type": "command",
+    "domain": "operators",
+    "prompt": "List all available CatalogSources in the cluster",
+    "idealAnswer": "oc get catalogsource -n openshift-marketplace",
+    "acceptedVariants": [
+      "oc get catsrc -n openshift-marketplace",
+      "oc get catalogsources -n openshift-marketplace"
+    ],
+    "tags": ["operators", "catalogsource"]
+  },
+  {
+    "id": "seed-070",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "operators",
+    "prompt": "What is an InstallPlan in the context of Operators?",
+    "choices": [
+      "A deployment strategy for pods",
+      "A calculated list of resources to be created to install an Operator",
+      "A billing plan for operator usage",
+      "A monitoring configuration"
+    ],
+    "answer": "A calculated list of resources to be created to install an Operator",
+    "tags": ["operators", "installplan"]
+  },
+  {
+    "id": "seed-071",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "troubleshooting",
+    "prompt": "Which command shows the recent events in the current project?",
+    "choices": [
+      "oc get logs",
+      "oc get events",
+      "oc describe events",
+      "oc events"
+    ],
+    "answer": "oc get events",
+    "tags": ["troubleshooting", "events"]
+  },
+  {
+    "id": "seed-072",
+    "mode": "command",
+    "type": "command",
+    "domain": "troubleshooting",
+    "prompt": "View the logs of pod 'webapp-abc123' following new output",
+    "idealAnswer": "oc logs -f webapp-abc123",
+    "acceptedVariants": [
+      "oc logs --follow webapp-abc123",
+      "oc logs -f pod/webapp-abc123"
+    ],
+    "tags": ["troubleshooting", "logs"]
+  },
+  {
+    "id": "seed-073",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "troubleshooting",
+    "prompt": "What information does 'oc describe pod' provide? (Select all that apply)",
+    "choices": [
+      "Pod events",
+      "Container status",
+      "Resource limits and requests",
+      "Node assignment",
+      "Complete logs"
+    ],
+    "answer": [
+      "Pod events",
+      "Container status",
+      "Resource limits and requests",
+      "Node assignment"
+    ],
+    "tags": ["troubleshooting", "describe"]
+  },
+  {
+    "id": "seed-074",
+    "mode": "command",
+    "type": "command",
+    "domain": "troubleshooting",
+    "prompt": "Start a debug container using the same image as deployment 'myapp' to troubleshoot",
+    "idealAnswer": "oc debug deployment/myapp",
+    "acceptedVariants": [
+      "oc debug deploy/myapp",
+      "oc debug deployment myapp"
+    ],
+    "tags": ["troubleshooting", "debug"]
+  },
+  {
+    "id": "seed-075",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "troubleshooting",
+    "prompt": "The 'oc debug' command creates a temporary pod for troubleshooting without affecting running pods.",
+    "answer": true,
+    "tags": ["troubleshooting", "debug"]
+  },
+  {
+    "id": "seed-076",
+    "mode": "command",
+    "type": "command",
+    "domain": "troubleshooting",
+    "prompt": "Get logs from the previous instance of a crashed pod named 'backend-xyz789'",
+    "idealAnswer": "oc logs backend-xyz789 --previous",
+    "acceptedVariants": [
+      "oc logs backend-xyz789 -p",
+      "oc logs pod/backend-xyz789 --previous"
+    ],
+    "tags": ["troubleshooting", "logs"]
+  },
+  {
+    "id": "seed-077",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "troubleshooting",
+    "prompt": "What does 'ImagePullBackOff' status indicate?",
+    "choices": [
+      "The container is out of memory",
+      "The container image cannot be pulled from the registry",
+      "The pod is being scheduled",
+      "The node is unavailable"
+    ],
+    "answer": "The container image cannot be pulled from the registry",
+    "tags": ["troubleshooting", "errors"]
+  },
+  {
+    "id": "seed-078",
+    "mode": "command",
+    "type": "command",
+    "domain": "troubleshooting",
+    "prompt": "Execute an interactive shell in the container of running pod 'database-123'",
+    "idealAnswer": "oc rsh database-123",
+    "acceptedVariants": [
+      "oc rsh pod/database-123",
+      "oc exec -it database-123 -- /bin/bash",
+      "oc exec -it database-123 -- /bin/sh"
+    ],
+    "tags": ["troubleshooting", "exec"]
+  },
+  {
+    "id": "seed-079",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "troubleshooting",
+    "prompt": "What does the 'oc adm top pods' command show?",
+    "choices": [
+      "Pod creation timestamps",
+      "Pod CPU and memory usage",
+      "Pod network traffic",
+      "Pod storage consumption"
+    ],
+    "answer": "Pod CPU and memory usage",
+    "tags": ["troubleshooting", "metrics"]
+  },
+  {
+    "id": "seed-080",
+    "mode": "command",
+    "type": "command",
+    "domain": "troubleshooting",
+    "prompt": "Check which node the pod 'frontend-abc' is running on",
+    "idealAnswer": "oc get pod frontend-abc -o wide",
+    "acceptedVariants": [
+      "oc get pod frontend-abc -o jsonpath='{.spec.nodeName}'",
+      "oc describe pod frontend-abc | grep Node"
+    ],
+    "tags": ["troubleshooting", "node"]
+  },
+  {
+    "id": "seed-081",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "templates-and-kustomize",
+    "prompt": "What is an OpenShift Template?",
+    "choices": [
+      "A Kubernetes Deployment configuration",
+      "A parameterized set of resource definitions that can be processed to create objects",
+      "A backup file format",
+      "A monitoring dashboard"
+    ],
+    "answer": "A parameterized set of resource definitions that can be processed to create objects",
+    "tags": ["templates", "basics"]
+  },
+  {
+    "id": "seed-082",
+    "mode": "command",
+    "type": "command",
+    "domain": "templates-and-kustomize",
+    "prompt": "Process a template named 'nodejs-template' with parameter APP_NAME=myapp and create the resources",
+    "idealAnswer": "oc process nodejs-template -p APP_NAME=myapp | oc create -f -",
+    "acceptedVariants": [
+      "oc process nodejs-template APP_NAME=myapp | oc create -f -",
+      "oc new-app --template=nodejs-template -p APP_NAME=myapp"
+    ],
+    "tags": ["templates", "processing"]
+  },
+  {
+    "id": "seed-083",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "templates-and-kustomize",
+    "prompt": "Template parameters can have default values that are used if not explicitly provided.",
+    "answer": true,
+    "tags": ["templates", "parameters"]
+  },
+  {
+    "id": "seed-084",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "templates-and-kustomize",
+    "prompt": "What is Kustomize used for in OpenShift?",
+    "choices": [
+      "Monitoring application performance",
+      "Customizing Kubernetes resource configurations without templates",
+      "Building container images",
+      "Managing user authentication"
+    ],
+    "answer": "Customizing Kubernetes resource configurations without templates",
+    "tags": ["kustomize", "basics"]
+  },
+  {
+    "id": "seed-085",
+    "mode": "command",
+    "type": "command",
+    "domain": "templates-and-kustomize",
+    "prompt": "Apply Kustomize configuration from the 'overlays/production' directory",
+    "idealAnswer": "oc apply -k overlays/production",
+    "acceptedVariants": [
+      "oc apply --kustomize overlays/production",
+      "oc apply -k overlays/production/"
+    ],
+    "tags": ["kustomize", "apply"]
+  },
+  {
+    "id": "seed-086",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "templates-and-kustomize",
+    "prompt": "Which files are typically part of a Kustomize structure? (Select all that apply)",
+    "choices": [
+      "kustomization.yaml",
+      "base/ directory",
+      "overlays/ directory",
+      "template.yaml",
+      "patches/"
+    ],
+    "answer": [
+      "kustomization.yaml",
+      "base/ directory",
+      "overlays/ directory",
+      "patches/"
+    ],
+    "tags": ["kustomize", "structure"]
+  },
+  {
+    "id": "seed-087",
+    "mode": "command",
+    "type": "command",
+    "domain": "templates-and-kustomize",
+    "prompt": "List all available templates in the current project",
+    "idealAnswer": "oc get templates",
+    "acceptedVariants": [
+      "oc get template",
+      "oc get templates -n $(oc project -q)"
+    ],
+    "tags": ["templates", "listing"]
+  },
+  {
+    "id": "seed-088",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "templates-and-kustomize",
+    "prompt": "Kustomize overlays allow you to maintain a base configuration and apply environment-specific changes.",
+    "answer": true,
+    "tags": ["kustomize", "overlays"]
+  },
+  {
+    "id": "seed-089",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "templates-and-kustomize",
+    "prompt": "How do you view the processed output of a template without creating resources?",
+    "choices": [
+      "oc create template",
+      "oc process <template-name>",
+      "oc apply template --dry-run",
+      "oc show template"
+    ],
+    "answer": "oc process <template-name>",
+    "tags": ["templates", "processing"]
+  },
+  {
+    "id": "seed-090",
+    "mode": "command",
+    "type": "command",
+    "domain": "templates-and-kustomize",
+    "prompt": "Export a template named 'mysql-persistent' to a file 'mysql-template.yaml'",
+    "idealAnswer": "oc get template mysql-persistent -o yaml > mysql-template.yaml",
+    "acceptedVariants": [
+      "oc get template mysql-persistent --export -o yaml > mysql-template.yaml",
+      "oc export template mysql-persistent > mysql-template.yaml"
+    ],
+    "tags": ["templates", "export"]
+  },
+  {
+    "id": "seed-091",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "observability-logs-metrics",
+    "prompt": "Which component is responsible for collecting and aggregating logs in OpenShift?",
+    "choices": [
+      "Prometheus",
+      "Grafana",
+      "OpenShift Logging (formerly EFK)",
+      "Alertmanager"
+    ],
+    "answer": "OpenShift Logging (formerly EFK)",
+    "tags": ["logging", "components"]
+  },
+  {
+    "id": "seed-092",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "observability-logs-metrics",
+    "prompt": "What does Prometheus do in OpenShift?",
+    "choices": [
+      "Aggregate application logs",
+      "Collect and store time-series metrics",
+      "Manage container images",
+      "Route external traffic"
+    ],
+    "answer": "Collect and store time-series metrics",
+    "tags": ["metrics", "prometheus"]
+  },
+  {
+    "id": "seed-093",
+    "mode": "command",
+    "type": "command",
+    "domain": "observability-logs-metrics",
+    "prompt": "View metrics for pods in the current project",
+    "idealAnswer": "oc adm top pods",
+    "acceptedVariants": [
+      "oc adm top pod",
+      "oc top pods"
+    ],
+    "tags": ["metrics", "monitoring"]
+  },
+  {
+    "id": "seed-094",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "observability-logs-metrics",
+    "prompt": "Grafana is used for visualizing metrics collected by Prometheus in OpenShift.",
+    "answer": true,
+    "tags": ["metrics", "grafana"]
+  },
+  {
+    "id": "seed-095",
+    "mode": "quiz",
+    "type": "multi_choice",
+    "domain": "observability-logs-metrics",
+    "prompt": "Which log types can be collected by OpenShift Logging? (Select all that apply)",
+    "choices": [
+      "Container logs",
+      "Node logs",
+      "Audit logs",
+      "Infrastructure logs",
+      "Network packet logs"
+    ],
+    "answer": [
+      "Container logs",
+      "Node logs",
+      "Audit logs",
+      "Infrastructure logs"
+    ],
+    "tags": ["logging", "types"]
+  },
+  {
+    "id": "seed-096",
+    "mode": "command",
+    "type": "command",
+    "domain": "observability-logs-metrics",
+    "prompt": "View node metrics including CPU and memory usage",
+    "idealAnswer": "oc adm top nodes",
+    "acceptedVariants": [
+      "oc adm top node",
+      "oc top nodes"
+    ],
+    "tags": ["metrics", "nodes"]
+  },
+  {
+    "id": "seed-097",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "observability-logs-metrics",
+    "prompt": "What is Alertmanager used for in OpenShift?",
+    "choices": [
+      "Collecting metrics",
+      "Storing logs",
+      "Handling and routing alerts from Prometheus",
+      "Monitoring network traffic"
+    ],
+    "answer": "Handling and routing alerts from Prometheus",
+    "tags": ["alerting", "prometheus"]
+  },
+  {
+    "id": "seed-098",
+    "mode": "quiz",
+    "type": "true_false",
+    "domain": "observability-logs-metrics",
+    "prompt": "The OpenShift web console provides built-in dashboards for viewing cluster and application metrics.",
+    "answer": true,
+    "tags": ["console", "dashboards"]
+  },
+  {
+    "id": "seed-099",
+    "mode": "quiz",
+    "type": "single_choice",
+    "domain": "observability-logs-metrics",
+    "prompt": "Which query language is used with Prometheus?",
+    "choices": [
+      "SQL",
+      "PromQL",
+      "GraphQL",
+      "LogQL"
+    ],
+    "answer": "PromQL",
+    "tags": ["prometheus", "query"]
+  },
+  {
+    "id": "seed-100",
+    "mode": "command",
+    "type": "command",
+    "domain": "observability-logs-metrics",
+    "prompt": "Access the Prometheus web UI by getting its route in the openshift-monitoring namespace",
+    "idealAnswer": "oc get route prometheus-k8s -n openshift-monitoring",
+    "acceptedVariants": [
+      "oc get routes -n openshift-monitoring | grep prometheus",
+      "oc get route -n openshift-monitoring prometheus-k8s"
+    ],
+    "tags": ["prometheus", "access"]
+  }
+]

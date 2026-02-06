@@ -1,0 +1,133 @@
+{
+  "version": "2.0.0",
+  "metadata": {
+    "createdAt": "2024-11-18T19:17:00Z",
+    "updatedAt": "2024-11-18T19:17:00Z",
+    "projectName": "Mini-site QCM EX188"
+  },
+  "tags": {
+    "master": {
+      "name": "master",
+      "description": "Main development track",
+      "metadata": {
+        "createdAt": "2024-11-18T19:17:00Z",
+        "isActive": true
+      }
+    }
+  },
+  "currentTag": "master",
+  "tasks": {
+    "master": [
+      {
+        "id": "1",
+        "title": "Créer la structure HTML de base du site",
+        "description": "Développer le fichier index.html avec la structure sémantique HTML5 pour le mini-site QCM",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [],
+        "subtasks": [],
+        "details": "- Créer index.html avec structure HTML5 sémantique\n- Inclure meta tags pour responsive (viewport)\n- Ajouter sections pour : en-tête, zone de questions, zone de résultats, boutons d'action\n- Lier les fichiers style.css et app.js\n- Prévoir les conteneurs pour les 10 questions\n- Ajouter boutons 'Valider mes réponses' et 'Recommencer'",
+        "testStrategy": "Valider que la structure HTML est valide (W3C validator) et que tous les éléments sont correctement imbriqués"
+      },
+      {
+        "id": "2",
+        "title": "Développer les styles CSS responsive",
+        "description": "Créer le fichier style.css avec un design moderne, responsive et aux couleurs Red Hat",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": ["1"],
+        "subtasks": [],
+        "details": "- Créer style.css avec approche mobile-first\n- Implémenter la charte graphique Red Hat (rouge #EE0000, gris #333, blanc)\n- Styliser les cards de questions de manière moderne et épurée\n- Créer des styles pour les radio buttons accessibles\n- Ajouter des media queries pour desktop (optionnel: 2 colonnes)\n- Styliser les boutons d'action avec hover states\n- Assurer des contrastes suffisants pour l'accessibilité\n- Styliser la zone de résultats avec indicateurs ✔/❌",
+        "testStrategy": "Tester la responsivité sur mobile et desktop, vérifier les contrastes WCAG, valider CSS"
+      },
+      {
+        "id": "3",
+        "title": "Créer le pool de 50 questions EX188",
+        "description": "Générer 50 questions techniques au format JS/JSON couvrant les objectifs de l'examen Red Hat EX188",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [],
+        "subtasks": [],
+        "details": "- Créer questions.js avec un tableau de 50 questions\n- Format de chaque question : {id, text, choices, correctIndex, explanation}\n- Couvrir les thèmes EX188 :\n  * Compréhension des conteneurs et images\n  * Utilisation de Podman\n  * Gestion des images de conteneurs\n  * Configuration de conteneurs\n  * Déploiement sur OpenShift\n  * Gestion des applications conteneurisées\n  * Troubleshooting\n- Chaque question doit avoir 4 choix de réponse\n- Inclure des explications détaillées pour chaque réponse correcte\n- S'assurer que les questions reflètent des situations d'examen réelles",
+        "testStrategy": "Vérifier que le format JSON est valide, que toutes les questions ont 4 choix, et que les correctIndex sont valides (0-3)"
+      },
+      {
+        "id": "4",
+        "title": "Implémenter la logique de tirage aléatoire",
+        "description": "Développer la fonction JavaScript pour sélectionner 10 questions aléatoires sans répétition",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": ["3"],
+        "subtasks": [],
+        "details": "- Créer app.js\n- Implémenter une fonction de tirage aléatoire sans doublon\n- Utiliser l'algorithme Fisher-Yates ou équivalent pour le shuffle\n- Sélectionner exactement 10 questions du pool de 50\n- Stocker les questions sélectionnées dans une variable de session\n- S'assurer que chaque nouvelle session génère une sélection différente",
+        "testStrategy": "Tester que 10 questions uniques sont toujours sélectionnées, vérifier qu'il n'y a jamais de doublons"
+      },
+      {
+        "id": "5",
+        "title": "Développer l'affichage dynamique des questions",
+        "description": "Créer la logique JavaScript pour afficher les 10 questions sous forme de cards avec radio buttons",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": ["4"],
+        "subtasks": [],
+        "details": "- Créer une fonction pour générer le HTML des cards de questions\n- Pour chaque question :\n  * Afficher le numéro et le texte de la question\n  * Générer 4 radio buttons avec les choix de réponse\n  * Associer correctement les labels aux inputs\n  * Utiliser un name unique par question pour grouper les radio buttons\n- Insérer dynamiquement les questions dans le DOM\n- Ne pas afficher la correction à ce stade\n- Gérer l'état de sélection des réponses",
+        "testStrategy": "Vérifier que les 10 questions s'affichent correctement, que les radio buttons fonctionnent, et qu'une seule réponse par question peut être sélectionnée"
+      },
+      {
+        "id": "6",
+        "title": "Implémenter la validation et le calcul du score",
+        "description": "Développer la logique de validation des réponses et de calcul du score final",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": ["5"],
+        "subtasks": [],
+        "details": "- Créer une fonction pour vérifier que toutes les questions ont une réponse\n- Activer/désactiver le bouton 'Valider' selon la complétion\n- Au clic sur 'Valider' :\n  * Récupérer toutes les réponses sélectionnées\n  * Comparer avec les correctIndex\n  * Calculer le score (/10)\n  * Stocker les résultats pour affichage\n- Empêcher la modification des réponses après validation",
+        "testStrategy": "Tester avec différentes combinaisons de réponses, vérifier que le score est correct (0/10, 5/10, 10/10)"
+      },
+      {
+        "id": "7",
+        "title": "Développer l'affichage du rapport détaillé",
+        "description": "Créer la logique et l'interface pour afficher le score et le rapport détaillé par question",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": ["6"],
+        "subtasks": [],
+        "details": "- Créer une fonction d'affichage des résultats\n- Afficher le score global en haut (ex: 'Score: 7/10')\n- Pour chaque question :\n  * Afficher ✔ si réponse correcte, ❌ si incorrecte\n  * Mettre en évidence la bonne réponse\n  * Afficher l'explication si disponible\n  * Indiquer la réponse donnée par l'utilisateur si incorrecte\n- Styliser visuellement la distinction correct/incorrect (couleurs)\n- Masquer le bouton 'Valider' et afficher 'Recommencer'",
+        "testStrategy": "Vérifier que toutes les informations sont affichées correctement, que les indicateurs visuels sont clairs"
+      },
+      {
+        "id": "8",
+        "title": "Implémenter la fonctionnalité de redémarrage",
+        "description": "Développer la logique pour réinitialiser le QCM et générer une nouvelle session",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": ["7"],
+        "subtasks": [],
+        "details": "- Créer une fonction de réinitialisation\n- Au clic sur 'Recommencer' :\n  * Effacer les résultats affichés\n  * Réinitialiser l'état des réponses\n  * Générer un nouveau tirage de 10 questions aléatoires\n  * Afficher les nouvelles questions\n  * Réafficher le bouton 'Valider' et masquer 'Recommencer'\n- Remettre à zéro toutes les variables d'état",
+        "testStrategy": "Tester plusieurs cycles complets : répondre → valider → recommencer → vérifier que de nouvelles questions apparaissent"
+      },
+      {
+        "id": "9",
+        "title": "Tests finaux et optimisations",
+        "description": "Effectuer les tests d'intégration, vérifier l'accessibilité et optimiser le code",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": ["8"],
+        "subtasks": [],
+        "details": "- Tester le flux complet utilisateur sur plusieurs navigateurs (Chrome, Firefox, Safari, Edge)\n- Vérifier la responsivité sur mobile et desktop\n- Tester l'accessibilité :\n  * Navigation au clavier\n  * Labels et aria-labels corrects\n  * Contrastes de couleurs\n- Tester le fonctionnement offline\n- Optimiser le code JavaScript (commentaires, refactoring si nécessaire)\n- Valider HTML (W3C) et CSS\n- Vérifier les performances (temps de chargement, réactivité)",
+        "testStrategy": "Checklist complète de validation : navigateurs, responsive, accessibilité, offline, performances"
+      },
+      {
+        "id": "10",
+        "title": "Créer la documentation (README.md)",
+        "description": "Rédiger un README.md complet avec description, installation et utilisation",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": ["9"],
+        "subtasks": [],
+        "details": "- Créer README.md à la racine du projet\n- Sections à inclure :\n  * Description du projet\n  * Objectif (préparation EX188)\n  * Technologies utilisées (HTML/CSS/JS pur)\n  * Structure des fichiers\n  * Instructions d'utilisation (ouvrir index.html)\n  * Format des questions\n  * Comment ajouter/modifier des questions\n  * Fonctionnalités implémentées\n  * Évolutions futures possibles\n  * Licence (si applicable)\n- Ajouter des captures d'écran si possible",
+        "testStrategy": "Relire le README, vérifier que les instructions sont claires pour un utilisateur débutant"
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EX280 Trainer</title>
+  <meta name="description" content="Entraînement à l'examen Red Hat EX280 – OpenShift Administration">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1e2e">
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {"50":"#fef2f2","100":"#fee2e2","200":"#fecaca","300":"#fca5a5","400":"#f87171","500":"#ef4444","600":"#dc2626","700":"#b91c1c","800":"#991b1b","900":"#7f1d1d","950":"#450a0a"}
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0f172a; }
+    .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- Offline Banner -->
+  <div id="offline-banner" class="hidden bg-yellow-600 text-white text-center text-sm py-2 px-4">
+    Mode hors-ligne — Les fonctions LLM sont désactivées.
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-red-500">EX280 Trainer</h1>
+        <p class="text-sm text-gray-400">Red Hat OpenShift Administration II</p>
+      </div>
+      <span class="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">v1.0</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+
+    <!-- Mode Cards -->
+    <section class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <a href="quiz.html" class="card-hover block bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
+        <div class="text-4xl mb-3">📝</div>
+        <h2 class="text-xl font-semibold mb-2">Mode Quiz</h2>
+        <p class="text-gray-400 text-sm">QCM, vrai/faux, choix multiples sur les domaines EX280.</p>
+      </a>
+
+      <a href="command.html" class="card-hover block bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
+        <div class="text-4xl mb-3">💻</div>
+        <h2 class="text-xl font-semibold mb-2">Mode Commande</h2>
+        <p class="text-gray-400 text-sm">Tapez les commandes <code class="text-red-400">oc</code> / <code class="text-red-400">kubectl</code> demandées.</p>
+      </a>
+
+      <a href="stats.html" class="card-hover block bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
+        <div class="text-4xl mb-3">📊</div>
+        <h2 class="text-xl font-semibold mb-2">Stats / Progression</h2>
+        <p class="text-gray-400 text-sm">Précision par domaine, historique des sessions.</p>
+      </a>
+
+    </section>
+
+    <!-- Session Setup -->
+    <section id="session-setup" class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+      <h3 class="text-lg font-semibold mb-4">Configurer une session</h3>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Left: settings -->
+        <div class="space-y-4">
+          <!-- Mode -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Mode</label>
+            <select id="setup-mode" class="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg w-full p-2.5">
+              <option value="quiz">Quiz (QCM)</option>
+              <option value="command">Commande (CLI)</option>
+            </select>
+          </div>
+
+          <!-- Question count -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Nombre de questions</label>
+            <div class="flex gap-2">
+              <button data-count="10" class="count-btn bg-gray-800 border border-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-700">10</button>
+              <button data-count="20" class="count-btn bg-red-600 border border-red-500 px-4 py-2 rounded-lg text-sm">20</button>
+              <button data-count="30" class="count-btn bg-gray-800 border border-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-700">30</button>
+              <input id="custom-count" type="number" min="1" max="50" placeholder="..."
+                     class="bg-gray-800 border border-gray-700 text-gray-100 text-sm rounded-lg w-20 p-2">
+            </div>
+          </div>
+
+          <!-- Weakness mode -->
+          <div class="flex items-center gap-3">
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="weakness-toggle" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+            </label>
+            <span class="text-sm text-gray-300">Mode faiblesses (priorise les domaines les plus faibles)</span>
+          </div>
+        </div>
+
+        <!-- Right: domains -->
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">Domaines</label>
+          <div id="domain-checkboxes" class="space-y-2 max-h-64 overflow-y-auto pr-2">
+            <!-- filled by JS -->
+          </div>
+          <div class="mt-2 flex gap-2">
+            <button id="select-all-domains" class="text-xs text-red-400 hover:underline">Tout sélectionner</button>
+            <button id="deselect-all-domains" class="text-xs text-gray-500 hover:underline">Tout désélectionner</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="start-session" class="bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg px-6 py-2.5 text-sm transition">
+          Démarrer la session
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gray-800 mt-12 py-6 text-center text-gray-600 text-xs">
+    EX280 Trainer — Préparation non-officielle · Données locales uniquement
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

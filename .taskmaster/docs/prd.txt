@@ -1,0 +1,300 @@
+# PRD Global – Mini-site QCM EX188 (OpenShift / Podman)
+
+## 1. Objectif du projet
+Créer un mini-site responsive en **HTML + JavaScript pur** destiné à préparer l'examen Red Hat EX188.
+Le site doit permettre :
+- Un **QCM de 10 questions aléatoires**,
+- Tirées d'un **pool total de 50 questions** (générées séparément),
+- Une **correction uniquement à la fin** (mode examen),
+- Un **score final**,
+- Un **rapport détaillé par question**.
+
+Le projet doit être léger, simple, utilisable offline et parfaitement intégrable dans Claude Code.
+
+---
+
+## 2. Fonctionnalités – Version de base (V1)
+
+### 2.1 Pool de questions
+- 50 questions au format JSON/JS.
+- Tirage **aléatoire sans répétition** de 10 questions à chaque session.
+
+### 2.2 Affichage des questions
+- Mise en forme sous forme de "cards".
+- Une question =
+  - texte,
+  - 4 réponses (radio buttons),
+  - aucune correction directe.
+
+### 2.3 Validation globale
+- Bouton **"Valider mes réponses"**.
+- Calcul du score total /10.
+- Affichage d'un **rapport complet** :
+  - ✔ / ❌ pour chaque question,
+  - la bonne réponse,
+  - l'explication (optionnelle).
+
+### 2.4 Redémarrage
+- Bouton **"Recommencer"** → nouvelle sélection aléatoire de 10 questions.
+
+### 2.5 Format d'une question
+```js
+{
+  id: 1,
+  text: "Énoncé de la question",
+  choices: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"],
+  correctIndex: 2,
+  explanation: "Explication (optionnelle)"
+}
+```
+
+---
+
+## 3. Contraintes techniques
+
+### 3.1 Stack technique
+- **HTML5** : structure sémantique
+- **CSS3** : design responsive (mobile-first)
+- **JavaScript vanilla** : aucune dépendance externe
+- **Pas de framework** (React, Vue, etc.)
+- **Pas de build tool** (Webpack, Vite, etc.)
+
+### 3.2 Compatibilité
+- Navigateurs modernes (Chrome, Firefox, Safari, Edge)
+- Fonctionne offline (pas de CDN)
+- Mobile responsive
+
+### 3.3 Structure des fichiers
+```
+/
+├── index.html
+├── style.css
+├── app.js
+└── questions.js (ou questions.json)
+```
+
+---
+
+## 4. Design & UX
+
+### 4.1 Charte graphique
+- **Couleurs** : thème Red Hat (rouge #EE0000, gris foncé #333, blanc)
+- **Typographie** : police système (sans-serif)
+- **Style** : moderne, épuré, professionnel
+
+### 4.2 Responsive
+- Mobile : affichage vertical, cards empilées
+- Desktop : affichage 2 colonnes (optionnel)
+- Boutons accessibles et cliquables
+
+### 4.3 Accessibilité
+- Labels corrects pour les radio buttons
+- Contrastes suffisants
+- Navigation au clavier possible
+
+---
+
+## 5. Fonctionnement détaillé
+
+### 5.1 Démarrage
+1. Chargement de la page
+2. Sélection aléatoire de 10 questions parmi 50
+3. Affichage des 10 questions en mode "cards"
+4. Aucune correction visible
+
+### 5.2 Interaction utilisateur
+- L'utilisateur sélectionne une réponse par question (radio button)
+- Possibilité de changer sa réponse avant validation
+- Bouton "Valider mes réponses" activé uniquement si toutes les questions ont une réponse
+
+### 5.3 Validation et résultats
+1. Calcul du score (/10)
+2. Affichage du score global
+3. Pour chaque question :
+   - Indication ✔ (bonne réponse) ou ❌ (mauvaise réponse)
+   - Affichage de la bonne réponse
+   - Affichage de l'explication (si disponible)
+4. Bouton "Recommencer" pour relancer un nouveau QCM
+
+### 5.4 Gestion du pool de questions
+- Les 50 questions sont stockées dans questions.js
+- Chaque session tire 10 questions aléatoires sans doublon
+- Les questions non utilisées peuvent apparaître dans la session suivante
+
+---
+
+## 6. Livrables attendus
+
+### 6.1 Fichiers sources
+- `index.html` : structure HTML du site
+- `style.css` : styles CSS responsive
+- `app.js` : logique JavaScript (sélection, validation, affichage)
+- `questions.js` : pool de 50 questions au format JS/JSON
+
+### 6.2 Documentation
+- README.md : description du projet, instructions d'utilisation
+- Commentaires dans le code pour faciliter la maintenance
+
+### 6.3 Tests
+- Vérification du tirage aléatoire
+- Validation du calcul du score
+- Test de la responsivité (mobile/desktop)
+- Test de l'accessibilité basique
+
+---
+
+## 7. Fonctionnalités avancées V2 (nouvelles fonctionnalités)
+
+### 7.1 Mode "Examen blanc chronométré"
+- Timer (ex : 45 minutes)
+- Expiration = auto-arrêt
+- Score final affiché
+
+### 7.2 Mode "Révision instantanée"
+- Correction immédiate question par question
+- Toggle ON/OFF
+- Affichage ✔ / ✖ directement
+
+### 7.3 Suivi de progression (localStorage)
+- Stockage local :
+  - Scores précédents
+  - Moyenne
+  - Meilleur score
+  - Nombre total de sessions
+  - Statistiques par thème (si catégories ajoutées)
+- Page "Progression personnelle"
+
+### 7.4 Mode "Erreurs uniquement"
+- Nouvelle session composée uniquement des questions ratées
+
+### 7.5 Mode "Faiblesses"
+- Analyse automatique sur plusieurs sessions
+- Génération ciblée (ex : systemd, images, networking…)
+
+### 7.6 Mode Flashcards
+- Recto : question
+- Verso : réponse + explication
+- Navigation manual ou aléatoire
+
+### 7.7 Mode 3 minutes
+- 3 questions tirées au hasard
+- Score rapide
+
+### 7.8 Terminal simulé (optionnel)
+- Input utilisateur style "console"
+- Vérification via regex des commandes Podman
+- Affichage d'un faux output (container ID)
+
+### 7.9 Statistiques avancées (Chart.js)
+- Courbe des scores
+- Histogramme des erreurs
+- Pourcentage de réussite par thème
+- Écran dédié "Statistiques"
+
+### 7.10 Gamification
+- Badges :
+  - 100%
+  - 3 sessions parfaites
+  - Expert Podman
+  - Examen blanc réussi
+- Points d'XP
+- Niveau utilisateur
+
+### 7.11 Import / Export JSON
+- Export du pool complet
+- Import d'un JSON contenant de nouvelles questions
+
+### 7.12 Export du rapport final
+- Possibilité de générer un PDF ou un fichier texte
+- Score + erreurs + explications
+
+### 7.13 Automation Git (NOUVELLE FONCTIONNALITÉ V2)
+
+Objectif : Automatiser la création + initialisation + push Git.
+
+Workflow :
+1. Bouton "Publier dans un Git"
+2. Le système vérifie :
+   - Si un repo .git existe
+   - Sinon → création d'un nouveau repo
+3. Commandes exécutées automatiquement :
+   - git init
+   - git add .
+   - git commit -m "Initial commit – QCM EX188"
+4. Si aucun remote :
+   - L'utilisateur entre l'URL du repository
+   - git remote add origin <url>
+5. Push automatique :
+   - git push -u origin main
+6. Message de confirmation affiché
+
+Options :
+- Choix de la branche (main ou custom)
+- Push automatique ou manuel
+- Logs visibles ou silencieux
+
+Contraintes :
+- Fonction possible via API Git (ClaudeCode) ou script shell
+- Processus doit être transparent pour l'utilisateur
+
+---
+
+## 8. Structure des fichiers V2
+```
+/
+├── index.html
+├── style.css
+├── app.js
+├── questions.js
+├── charts.js (optionnel)
+└── git-automation.js (optionnel)
+```
+
+---
+
+## 9. Évolutions futures (hors scope V2)
+
+- Multi-joueur / Quiz battle
+- Mode interview DevOps
+- Génération automatique des questions via IA
+- Mode vocal (Web Speech API)
+- Synchronisation cloud des scores
+
+---
+
+## 10. Critères de succès
+
+✅ Le site fonctionne offline
+✅ 10 questions aléatoires à chaque session
+✅ Correction uniquement à la fin
+✅ Score et rapport détaillé affichés
+✅ Design responsive et accessible
+✅ Code propre, commenté, maintenable
+✅ Pool de 50 questions techniques EX188 (OpenShift/Podman)
+
+---
+
+## 11. Calendrier (estimation)
+
+- **Phase 1** : Structure HTML + CSS responsive V1 (2h)
+- **Phase 2** : Logique JavaScript V1 (tirage, validation, affichage) (3h)
+- **Phase 3** : Création du pool de 50 questions EX188 (4h)
+- **Phase 4** : Fonctionnalités avancées V2 (8h)
+- **Phase 5** : Tests et ajustements (2h)
+
+**Total estimé : 19 heures**
+
+---
+
+## 12. Notes spécifiques EX188
+
+Le contenu des questions doit couvrir les objectifs de l'examen EX188 (Red Hat Certified Specialist in Containers) :
+- Compréhension des conteneurs et images
+- Utilisation de Podman
+- Gestion des images de conteneurs
+- Configuration de conteneurs
+- Déploiement sur OpenShift
+- Gestion des applications conteneurisées
+- Troubleshooting
+
+Les questions doivent être techniques, précises, et refléter des situations réelles d'examen.

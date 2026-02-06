@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande — EX280 Trainer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1e2e">
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: {"500":"#ef4444","600":"#dc2626","700":"#b91c1c"} } } } }
+  </script>
+  <style>
+    body { background: #0f172a; }
+    #command-input { font-family: 'Menlo', 'Consolas', 'Monaco', monospace; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <div id="offline-banner" class="hidden bg-yellow-600 text-white text-center text-sm py-2 px-4">
+    Mode hors-ligne — Le mode commande nécessite le serveur LLM pour la correction.
+  </div>
+
+  <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-red-500 font-bold text-lg">EX280 Trainer</a>
+      <span class="text-sm text-gray-400">Mode Commande</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+
+    <!-- Progress -->
+    <div class="mb-6">
+      <div class="flex justify-between text-sm text-gray-400 mb-1">
+        <span id="progress-label">Question 1 / 10</span>
+        <span id="score-label">Score : 0</span>
+      </div>
+      <div class="w-full bg-gray-800 rounded-full h-2.5">
+        <div id="progress-bar" class="bg-red-600 h-2.5 rounded-full transition-all" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Domain -->
+    <div class="mb-4">
+      <span id="domain-badge" class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded-full"></span>
+    </div>
+
+    <!-- Question -->
+    <div id="question-container" class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+      <p id="question-prompt" class="text-lg font-medium mb-6"></p>
+
+      <div class="relative">
+        <span class="absolute left-3 top-3 text-green-500 font-mono text-sm select-none">$</span>
+        <input type="text" id="command-input"
+               class="bg-gray-950 border border-gray-700 text-green-400 text-sm rounded-lg block w-full pl-7 p-3 focus:ring-red-500 focus:border-red-500"
+               placeholder="oc get pods -n myproject"
+               autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div id="feedback-container" class="hidden bg-gray-900 border rounded-xl p-6 mb-6">
+      <div id="feedback-header" class="flex items-center gap-2 mb-3">
+        <span id="feedback-icon" class="text-2xl"></span>
+        <span id="feedback-title" class="font-semibold text-lg"></span>
+      </div>
+      <div id="feedback-ideal" class="mb-3">
+        <span class="text-xs text-gray-500 uppercase">Réponse idéale :</span>
+        <code id="ideal-answer" class="block mt-1 bg-gray-950 text-green-400 px-3 py-2 rounded text-sm font-mono"></code>
+      </div>
+      <div id="feedback-variants" class="mb-3 hidden">
+        <span class="text-xs text-gray-500 uppercase">Variantes acceptées :</span>
+        <div id="variants-list" class="mt-1 space-y-1"></div>
+      </div>
+      <div id="feedback-explanation" class="text-sm text-gray-400 italic"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center">
+      <button id="btn-skip" class="bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium rounded-lg px-6 py-2.5 text-sm transition hidden">
+        Skip
+      </button>
+      <div class="flex gap-3">
+        <button id="btn-submit" class="bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg px-6 py-2.5 text-sm transition hidden">
+          Valider
+        </button>
+        <button id="btn-next" class="bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg px-6 py-2.5 text-sm transition hidden">
+          Question suivante
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading indicator for LLM grading -->
+    <div id="grading-loader" class="hidden text-center py-4">
+      <div class="inline-flex items-center gap-2 text-gray-400 text-sm">
+        <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+        Correction en cours...
+      </div>
+    </div>
+
+    <!-- Session end -->
+    <div id="session-end" class="hidden text-center py-12">
+      <h2 class="text-3xl font-bold mb-4">Session terminée !</h2>
+      <p id="final-score" class="text-xl text-gray-300 mb-6"></p>
+      <div id="domain-summary" class="text-left bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6"></div>
+      <div class="flex justify-center gap-4">
+        <a href="index.html" class="bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg px-6 py-2.5 text-sm">Accueil</a>
+        <a href="stats.html" class="bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg px-6 py-2.5 text-sm">Voir les stats</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

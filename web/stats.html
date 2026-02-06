@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats — EX280 Trainer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1e2e">
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: {"500":"#ef4444","600":"#dc2626","700":"#b91c1c"} } } } }
+  </script>
+  <style>body { background: #0f172a; }</style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-red-500 font-bold text-lg">EX280 Trainer</a>
+      <span class="text-sm text-gray-400">Statistiques</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+
+    <!-- Global accuracy -->
+    <section class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+      <h2 class="text-lg font-semibold mb-4">Précision globale</h2>
+      <div class="flex items-center gap-6">
+        <div class="text-5xl font-bold text-red-500" id="global-accuracy">—</div>
+        <div class="text-gray-400 text-sm">
+          <div><span id="total-correct">0</span> bonnes réponses</div>
+          <div><span id="total-attempts">0</span> questions tentées</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Per-domain -->
+    <section class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+      <h2 class="text-lg font-semibold mb-4">Précision par domaine</h2>
+      <div id="domain-stats" class="space-y-4">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- Recent sessions -->
+    <section class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+      <h2 class="text-lg font-semibold mb-4">Sessions récentes</h2>
+      <div id="sessions-list" class="space-y-3">
+        <p class="text-gray-500 text-sm">Aucune session enregistrée.</p>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center">
+      <a href="index.html" class="text-gray-400 hover:text-gray-200 text-sm">&larr; Retour à l'accueil</a>
+      <button id="btn-reset" class="bg-gray-800 hover:bg-red-700 text-gray-300 hover:text-white font-medium rounded-lg px-5 py-2 text-sm transition border border-gray-700 hover:border-red-600">
+        Réinitialiser les stats
+      </button>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
